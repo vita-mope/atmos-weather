@@ -237,8 +237,11 @@ input::placeholder {color:var(--placeholder)}
 .action-list {margin:0;padding-inline-start:1.35em;color:var(--text);font-size:.925rem}
 .action-list li + li {margin-top:6px}
 .action-list li::marker {color:var(--tone,var(--accent));font-weight:700}
+.mood-check {margin-top:12px;padding:8px 10px;border-inline-start:2px solid var(--tone,var(--cyan));background:var(--bg);color:var(--muted);font-size:.875rem}
+.mood-check strong {display:block;margin-bottom:2px;color:var(--tone,var(--cyan))}
 .combined-advice {margin-top:14px;padding:16px 19px;border:1px solid var(--heat-border);border-radius:12px;background:var(--heat-panel)}
 .combined-advice h3 {color:var(--accent);font-size:1rem;margin-bottom:4px}
+.combined-feeling {margin-bottom:8px;color:var(--muted);font-size:.925rem}
 .insight-method {margin-top:13px;font-size:.875rem;color:var(--muted)}
 .insight-method a:hover {color:var(--accent)}
 .chart-panel {background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
