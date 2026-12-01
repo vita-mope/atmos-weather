@@ -148,6 +148,9 @@ input::placeholder {color:var(--placeholder)}
 .city-links button:hover,.matches button:hover {background:var(--hover)}
 .feedback {margin-top:12px;color:var(--accent)}
 .matches {list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.country-cities {grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.country-cities button {height:100%;align-items:flex-start;flex-direction:column;gap:3px}
+.country-cities button[aria-current="true"] {border-color:var(--cyan)}
 .other-places {margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
 .other-places h4 {margin:0;font-size:.875rem;color:var(--cyan)}
 .other-places .matches {grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));margin-top:7px}

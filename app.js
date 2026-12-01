@@ -37,8 +37,8 @@ const copy = {
     caseResearch:"一项记录了 1,233 人日常情绪的研究发现，天气平均只能解释情绪变化的一小部分，而且人与人之间还有明显差异。",
     caseResearchSource:"Denissen 等（2008）全文",
     tryLocalWeather:"用你所在的城市试一试",
-    manualOpen:"手动输入数据", cityLabel:"城市、地区或经纬度", placeholder:"输入城市、地区或经纬度",
-    search:"查天气", searchHint:"例如：广西玉林、Paris, Texas，或 39.90, 116.40（纬度在前）",
+    manualOpen:"手动输入数据", cityLabel:"城市、国家或经纬度", placeholder:"输入城市、国家或经纬度",
+    search:"查天气", searchHint:"例如：海口、海南海口、巴黎 法国、日本，或 39.90, 116.40（纬度在前）",
     quick:"快速查看", suggestTitle:"每日建议", adviceJump:"查看每日建议",
     bandActionsLabel:"查看这档的做法",
     suggestIntro:"建议按当前读数匹配。要不要除湿或补光，先看房间里的湿度和亮度。",
@@ -82,7 +82,10 @@ const copy = {
     windInput:"风速（m/s，选填，用于估算体感）",
     apiExplain:"网站先把地名转换成经纬度，再向 Open-Meteo 获取该位置的天气模型估算。地区结果使用一个参考点，想查特定城市或乡镇可以输入更具体的名称。",
     sourceWeather:"当前估算、逐小时天气和短波太阳辐射。互动页以 Open-Meteo 的自动选模为主，并对照另一套天气模型。",
-    sourceGeo:"使用 GeoNames 地名数据将地点转换为经纬度。",
+    sourceGeo:"先用 Open-Meteo 查询 GeoNames 地名，找不到合适的结果时，再查 OpenStreetMap。地点确定后，按经纬度获取天气。",
+    sourceCountryCities:"按 GeoNames 的国家与城市名录，列出首都和部分人口较多的城市。地名显示采用 GeoNames 和浏览器提供的本地化名称。",
+    countryCities:"{country}的主要城市。选一座查看当地天气。",
+    countryNoCities:"暂无{country}的城市列表。可以输入具体地名或经纬度。",
     sourcePhoton:"用 Photon 查询 OpenStreetMap 地名，补充省区和城镇结果。",
     sourceHeat:"解释温度与相对湿度为何需要结合考虑。", sourceHumidity:"考察天气变量（包括湿度）与情绪量表的统计关联。",
     sourceMood:"分析温度和日照等变量与日常情绪的关系，并指出平均影响较小。",
@@ -230,8 +233,8 @@ const copy = {
     caseResearch:"A diary study of 1,233 people found that weather accounted for a small share of mood changes on average, with noticeable differences between people.",
     caseResearchSource:"Denissen et al. (2008) · Full text",
     tryLocalWeather:"Try it with your local weather",
-    manualOpen:"Enter data manually", cityLabel:"City, region, or coordinates", placeholder:"Enter a city, region, or coordinates",
-    search:"Find weather", searchHint:"Try Yulin, Guangxi or Paris, Texas, or enter 39.90, 116.40 (latitude first).",
+    manualOpen:"Enter data manually", cityLabel:"City, country, or coordinates", placeholder:"Enter a city, country, or coordinates",
+    search:"Find weather", searchHint:"Try Haikou, Paris France, Japan, or 39.90, 116.40 (latitude first).",
     quick:"Quick picks", suggestTitle:"Daily tips", adviceJump:"See daily tips",
     bandActionsLabel:"See what to do in this range",
     suggestIntro:"Tips match the current readings. Check your room’s humidity or brightness before changing it.",
@@ -275,7 +278,10 @@ const copy = {
     windInput:"Wind speed (m/s, optional for feels-like temperature)",
     apiExplain:"The website converts place names to coordinates, then uses them to load weather model estimates from Open-Meteo. A region uses one reference point. Search for a specific city or town for more local weather.",
     sourceWeather:"Current estimates, hourly weather, and shortwave solar radiation. The site uses Open-Meteo’s automatic model selection and compares it with a second model.",
-    sourceGeo:"Uses GeoNames to convert place names to coordinates.",
+    sourceGeo:"Looks up places in GeoNames through Open-Meteo, then tries OpenStreetMap if needed. Weather is retrieved for the selected coordinates.",
+    sourceCountryCities:"Country searches show the capital and some of the most populous cities from GeoNames. Names are localized using GeoNames and the browser’s language data.",
+    countryCities:"Major cities in {country}. Choose a city to see its local weather.",
+    countryNoCities:"No city list for {country}. Try a specific place or coordinates.",
     sourcePhoton:"Uses Photon to search OpenStreetMap for additional regions and settlements.",
     sourceHeat:"Explains why temperature and relative humidity are considered together.", sourceHumidity:"Examines associations between weather variables, including humidity, and mood scales.",
     sourceMood:"Examines associations of temperature, sunshine, and other variables with daily mood, finding a small average effect.",
@@ -430,6 +436,7 @@ try { if (localStorage.getItem("atmos-language") === "en") language = "en"; } ca
 let reading = sample;
 let matches = [];
 let selectedMatch = null;
+let selectedCountry = null;
 let message = "";
 let activeMetric = "temperature";
 let activeHour = null;
@@ -769,7 +776,7 @@ function setFeedback(key) {
   message = key;
   const feedback = byId("feedback");
   feedback.hidden = !key;
-  feedback.textContent = key ? t(key) : "";
+  feedback.textContent = key ? t(key).replace("{country}",selectedCountry ? countryLabel(selectedCountry) : "") : "";
 }
 
 function placeTitle(place) {
@@ -780,7 +787,8 @@ function placeTitle(place) {
 
 function placeDetails(place) {
   const title = placeTitle(place);
-  return [...new Set([place.admin3,place.admin2,place.admin1,place.country].filter(part=>part && part !== title))].join(" · ");
+  const country = place.country ?? (place.country_code && countryLabel(place.country_code));
+  return [...new Set([place.admin3,place.admin2,place.admin1,country].filter(part=>part && part !== title))].join(" · ");
 }
 
 function formatCity(place) {
@@ -803,6 +811,34 @@ function samePlaceName(first, second) {
 
 const chineseRegions = "北京市 天津市 上海市 重庆市 北京 天津 上海 重庆 河北 山西 内蒙古 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆 香港 澳门 台湾".split(" ");
 
+const countryData = typeof countryCityIndex === "undefined" ? {} : countryCityIndex;
+const countryNames = {
+  zh: new Intl.DisplayNames("zh-CN",{type:"region"}),
+  en: new Intl.DisplayNames("en",{type:"region"})
+};
+
+function countryLabel(code) {
+  return countryNames[language].of(code.toUpperCase());
+}
+
+const countryAliases = new Map();
+for (const [code,[name]] of Object.entries(countryData)) {
+  for (const label of [name,countryNames.zh.of(code),countryNames.en.of(code)]) {
+    countryAliases.set(label.normalize("NFKC").toLowerCase(),code);
+  }
+}
+for (const [alias,code] of Object.entries({
+  usa:"US","united states of america":"US",uk:"GB",britain:"GB","great britain":"GB",
+  "澳洲":"AU","南韩":"KR","北韩":"KP","韩国":"KR","朝鲜":"KP","俄国":"RU"
+})) countryAliases.set(alias,code);
+
+function findCountry(name, allowCode = false) {
+  if (allowCode && /^[a-z]{2}$/i.test(name) && Object.hasOwn(countryData,name.toUpperCase())) {
+    return name.toUpperCase();
+  }
+  return countryAliases.get(name.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," "));
+}
+
 function locationQuery(query) {
   const parts = query.normalize("NFKC").split(",").map(part=>part.trim()).filter(Boolean);
   if (parts.length > 1) return {name:parts[0],regions:parts.slice(1)};
@@ -812,13 +848,25 @@ function locationQuery(query) {
       .replace(/^(壮族自治区|回族自治区|维吾尔自治区|特别行政区|自治区|省|市)/u,"").trim();
     if ([...name].length >= 2) return {name,regions:[prefix]};
   }
+  for (let index=1; index<query.length; index++) {
+    const before = query.slice(0,index).trim();
+    const after = query.slice(index).trim();
+    if (/\s/.test(query[index - 1]) && before && after && findCountry(after)) {
+      return {name:before,regions:[after]};
+    }
+    if (before.length >= 2 && after.length >= 2 && /\p{Script=Han}$/u.test(before) && /^\p{Script=Han}/u.test(after)) {
+      if (findCountry(after)) return {name:before,regions:[after]};
+      if (findCountry(before)) return {name:after,regions:[before]};
+    }
+  }
   return {name:query,regions:[]};
 }
 
 function matchesRegion(place, regions) {
   const available = [place.admin1,place.admin2,place.admin3,place.country,place.country_code]
     .filter(Boolean).map(comparableName);
-  return regions.every(region=>available.includes(comparableName(region)));
+  return regions.every(region=>available.includes(comparableName(region)) ||
+    Boolean(place.country_code && findCountry(region,true) === place.country_code.toUpperCase()));
 }
 
 function renderMatches() {
@@ -828,12 +876,13 @@ function renderMatches() {
   primary.replaceChildren();
   alternatives.replaceChildren();
   additional.replaceChildren();
-  const current = reading.kind === "live" && matches.includes(reading.city) ? reading.city : null;
+  const current = !selectedCountry && reading.kind === "live" && matches.includes(reading.city) ? reading.city : null;
   const visible = current
     ? matches.filter(place=>place !== current && place.country_code &&
         !["regionPlace","districtPlace"].includes(place.placeType) && samePlaceName(place,current))
     : matches;
-  primary.hidden = Boolean(selectedMatch) || visible.length === 0;
+  primary.hidden = (!selectedCountry && Boolean(selectedMatch)) || visible.length === 0;
+  primary.classList.toggle("country-cities",Boolean(selectedCountry));
   byId("other-places").hidden = !current || visible.length === 0;
   const previewCount = 3;
   byId("more-places").hidden = visible.length <= previewCount;
@@ -847,6 +896,7 @@ function renderMatches() {
     const item = element("li");
     const button = element("button");
     button.type = "button";
+    if (selectedCountry && place === reading.city) button.setAttribute("aria-current","true");
     const summary = element("span");
     summary.append(element("strong","match-name",placeTitle(place)));
     const details = placeDetails(place);
@@ -866,6 +916,7 @@ function renderMatches() {
 function resetMatches() {
   matches = [];
   selectedMatch = null;
+  selectedCountry = null;
   byId("more-places").open = false;
   renderMatches();
 }
@@ -879,6 +930,9 @@ function preferredMatch(places, isExact) {
   const exact = places.filter(isExact);
   const capitals = exact.filter(place=>place.placeType === "capitalPlace");
   if (capitals.length === 1) return capitals[0];
+  const regionalSeats = exact.filter(place=>place.feature_code === "PPLA");
+  if (regionalSeats.length === 1 && exact.some(place=>/^PPLA[2-5]$/.test(place.feature_code) &&
+      place.country_code === regionalSeats[0].country_code)) return regionalSeats[0];
   const established = exact.filter(isEstablishedPlace);
   if (established.length === 1 && ["capitalPlace","cityPlace"].includes(established[0].placeType)) {
     return established[0];
@@ -912,9 +966,11 @@ function geonamesType(place) {
   return null;
 }
 
-async function geonamesPlaces(query, locale, signal) {
+async function geonamesPlaces(query, locale, signal, countryCode) {
+  const parameters = {name:query,count:50,language:locale,format:"json"};
+  if (countryCode) parameters.countryCode = countryCode;
   const data = await fetchData("https://geocoding-api.open-meteo.com/v1/search",
-    {name:query,count:50,language:locale,format:"json"},signal);
+    parameters,signal);
   return (data.results ?? []).map(place=>({...place,placeType:geonamesType(place)}))
     .filter(place=>place.placeType && place.name && Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
 }
@@ -970,8 +1026,9 @@ function rankedPlaces(places, query) {
 async function searchCities(query) {
   const pending = newRequest();
   resetMatches();
+  query = query.normalize("NFKC").trim().replace(/\s+/g," ");
   if (!query) { setFeedback("enterCity"); return; }
-  const coordinates = query.normalize("NFKC").replaceAll("−","-").match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*,\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
+  const coordinates = query.replaceAll("−","-").match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*,\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
   if (coordinates) {
     const [,lat,lon] = coordinates;
     const latitude = Number(lat);
@@ -979,10 +1036,19 @@ async function searchCities(query) {
     if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) { setFeedback("coordinateBounds"); return; }
     return loadWeather({name:lat+", "+lon,latitude,longitude});
   }
+  selectedCountry = findCountry(query);
+  if (selectedCountry) {
+    matches = countryData[selectedCountry].slice(1).map(([id,name,zh,latitude,longitude,capital])=>({
+      id,name,zh,latitude,longitude,country_code:selectedCountry,placeType:capital ? "capitalPlace" : "cityPlace"
+    }));
+    renderMatches();
+    setFeedback(matches.length ? "countryCities" : "countryNoCities");
+    return;
+  }
   setFeedback("citySearching");
   const {name,regions} = locationQuery(query);
   const qualified = regions.length > 0;
-  const locale = [name,...regions].some(part=>/\p{Script=Han}/u.test(part)) ? "zh"
+  const locale = /\p{Script=Han}/u.test(name) ? "zh"
     : qualified || /^[\p{Script=Latin}\p{Mark}\s.'’\-]+$/u.test(name) ? "en" : language;
   const key = comparableName(name);
   const appropriate = place=>matchesRegion(place,regions);
@@ -991,13 +1057,20 @@ async function searchCities(query) {
   const queries = qualified ? [query,name] : [name];
   if (/^\p{Script=Han}{2,}市$/u.test(name)) {
     queries.push(key);
-  } else if (qualified && /^\p{Script=Han}+$/u.test(name) && !/[市区县旗镇乡村]$/u.test(name)) {
+  } else if (/^\p{Script=Han}{2,6}$/u.test(name) && !/[市区县旗镇乡村]$/u.test(name)) {
     queries.push(name+"市");
   }
   const primary = await Promise.all([...new Set(queries)].map(term=>
     geonamesPlaces(term,locale,pending.signal).catch(()=>null)));
   if (request !== pending) return;
   const primaryPlaces = primary.flatMap(result=>result ?? []).filter(appropriate);
+  const countryFilter = regions.map(region=>findCountry(region,true)).find(Boolean);
+  if (countryFilter && !primaryPlaces.some(exact)) {
+    const scoped = await Promise.all([...new Set(queries)].filter(term=>term !== query).map(term=>
+      geonamesPlaces(term,locale,pending.signal,countryFilter).catch(()=>[])));
+    if (request !== pending) return;
+    primaryPlaces.push(...scoped.flat().filter(appropriate));
+  }
   const fallbackQuery = qualified ? [...regions,name].join(" ") : query;
   const fallback = primaryPlaces.some(strong) ? []
     : await photonPlaces(fallbackQuery,locale,pending.signal).catch(()=>null);
@@ -1054,7 +1127,7 @@ async function loadWeather(city) {
     activeHour = null;
     byId("more-places").open = false;
     byId("model-comparison").open = false;
-    setFeedback("");
+    setFeedback(selectedCountry ? "countryCities" : "");
     renderReading(previous);
     renderMatches();
     compareWeather(city,reading,pending);

@@ -7,8 +7,9 @@
 <meta name="theme-color" content="#101a20">
 <title>互动查询 · ATMOS</title>
 <script src="theme.js?v=9"></script>
-<link rel="stylesheet" href="style.css?v=16">
-<script src="app.js?v=16" defer></script>
+<link rel="stylesheet" href="style.css?v=17">
+<script src="country-cities.js?v=1" defer></script>
+<script src="app.js?v=17" defer></script>
 </head>
 <body>
 <a class="skip" href="#observatory" data-i="skip">跳到天气查询</a>
@@ -36,8 +37,8 @@
       </div>
       <div class="search-panel">
         <form id="search" role="search">
-          <label class="visually-hidden" for="city-query" data-i="cityLabel">城市、地区或经纬度</label>
-          <div class="input-wrap"><span aria-hidden="true" class="search-icon"></span><input id="city-query" required maxlength="100" autocomplete="off" aria-describedby="search-hint" placeholder="输入城市、地区或经纬度" data-placeholder="placeholder"></div>
+          <label class="visually-hidden" for="city-query" data-i="cityLabel">城市、国家或经纬度</label>
+          <div class="input-wrap"><span aria-hidden="true" class="search-icon"></span><input id="city-query" required maxlength="100" autocomplete="off" aria-describedby="search-hint" placeholder="输入城市、国家或经纬度" data-placeholder="placeholder"></div>
           <button class="primary" type="submit" data-i="search">查天气</button>
         </form>
         <p class="search-hint" id="search-hint" data-i="searchHint"></p>
