@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ATMOS · 用温度、湿度和光照探索天气与日常感受。">
+<meta name="theme-color" content="#101a20">
+<title>互动查询 · ATMOS</title>
+<script src="theme.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="app.js?v=16" defer></script>
+</head>
+<body>
+<a class="skip" href="#observatory" data-i="skip">跳到天气查询</a>
+<header class="sitehead">
+  <div class="frame topbar">
+    <a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a>
+    <nav aria-label="网站导航" data-aria="navigation">
+      <a href="./" data-i="navHome">科普首页</a>
+      <a href="./explore.html" data-i="navWeather" aria-current="page">互动查询</a>
+      <a href="./bands.html" data-i="navBands">指标分档</a>
+      <a href="./science.html" data-i="navScience">科学依据</a>
+    </nav>
+    <div class="header-controls">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到浅色模式"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">浅色</span></button>
+      <div class="lang" aria-label="语言 / Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="frame content explore" id="observatory">
+    <section aria-labelledby="weather-title">
+      <div class="section-heading">
+        <div><h1 class="explore-title" id="weather-title" data-i="exploreTitle">天气与情绪查询</h1></div>
+        <button class="text-button" id="manual-open" type="button" data-i="manualOpen">手动输入数据</button>
+      </div>
+      <div class="search-panel">
+        <form id="search" role="search">
+          <label class="visually-hidden" for="city-query" data-i="cityLabel">城市、地区或经纬度</label>
+          <div class="input-wrap"><span aria-hidden="true" class="search-icon"></span><input id="city-query" required maxlength="100" autocomplete="off" aria-describedby="search-hint" placeholder="输入城市、地区或经纬度" data-placeholder="placeholder"></div>
+          <button class="primary" type="submit" data-i="search">查天气</button>
+        </form>
+        <p class="search-hint" id="search-hint" data-i="searchHint"></p>
+        <div class="city-links"><span data-i="quick">快速查看</span><button type="button" data-city="guangzhou">广州</button><button type="button" data-city="shanghai">上海</button><button type="button" data-city="singapore">新加坡</button><button type="button" data-city="london">伦敦</button></div>
+        <p id="feedback" class="feedback" role="status" hidden></p>
+        <p id="region-hint" class="search-hint" hidden></p>
+        <ul id="matches" class="matches" hidden></ul>
+      </div>
+      <div id="weather-content" data-scroll-reveal>
+        <div class="location-heading">
+          <div><h3 id="location" tabindex="-1">广州</h3><p id="location-kind"></p><p id="weather-time"></p><p id="weather-coordinates"></p></div>
+          <div class="source-tag" id="weather-source"></div>
+        </div>
+        <section id="other-places" class="other-places" aria-labelledby="other-places-label" hidden>
+          <h4 id="other-places-label"></h4>
+          <ul id="alternate-matches" class="matches"></ul>
+          <details id="more-places" hidden>
+            <summary id="more-places-label"></summary>
+            <ul id="additional-matches" class="matches"></ul>
+          </details>
+        </section>
+        <p class="estimate-note" id="estimate-note" hidden>
+          <strong data-i="estimateNoteTitle">估算误差</strong>
+          <span data-i="estimateNote">与当地实测可能有小幅偏差，具体误差因地点、时段和指标而异。</span>
+        </p>
+        <div class="metric-grid" id="metrics"></div>
+        <div id="weather-context" class="weather-context" hidden>
+          <dl class="context-readings">
+            <div class="temperature" id="shade-estimate">
+              <dt data-i="shadeTemperature">体感温度（阴凉处）</dt><dd id="shade-value"></dd>
+              <dd class="context-note" id="shade-note"></dd>
+            </div>
+            <div class="light" id="sunshine-estimate">
+              <dt data-i="sunshineHours">今日预计日照</dt><dd id="sunshine-value"></dd>
+              <dd class="context-note" id="sunshine-note"></dd>
+            </div>
+          </dl>
+          <a href="./science.html#science-methods" data-i="contextReadMore">查看计算方法与局限</a>
+        </div>
+        <details class="model-comparison" id="model-comparison" hidden>
+          <summary id="model-summary">对照另一套天气模型</summary>
+          <dl id="model-values"></dl>
+          <p id="model-check-note" role="status"></p>
+        </details>
+      </div>
+      <p class="insight-method"><a href="#suggest-title" data-i="adviceJump">查看每日建议</a></p>
+    </section>
+    <section class="insights" aria-labelledby="suggest-title">
+      <div data-scroll-reveal>
+        <div class="section-heading">
+          <h2 id="suggest-title" data-i="suggestTitle">每日建议</h2>
+        </div>
+        <p class="intro" data-i="suggestIntro"></p>
+        <p class="suggestion-source" id="suggestion-source" role="status"></p>
+      </div>
+      <div class="metric-grid" id="suggestions">
+        <div data-scroll-reveal></div>
+        <div data-scroll-reveal></div>
+        <div data-scroll-reveal></div>
+      </div>
+      <aside class="combined-advice" id="combined-advice" aria-labelledby="combined-title" hidden>
+        <h3 id="combined-title" data-i="combinedTitle">高温、高湿、强光同时出现</h3>
+        <ol class="action-list" id="combined-actions"></ol>
+      </aside>
+      <p class="insight-method"><a href="./science.html#method" data-i="navMethod">研究与方法</a></p>
+    </section>
+    <section id="chart-section" class="chart-panel" aria-labelledby="chart-title" data-scroll-reveal>
+      <div class="section-heading">
+        <div><p class="kicker" data-i="chartKicker">THROUGH THE DAY</p><h2 id="chart-title" data-i="chartTitle">今天的变化</h2></div>
+        <div class="chart-controls" role="group" aria-label="气象指标 / Weather metric">
+          <button type="button" data-metric="temperature" aria-pressed="true" data-i="temperature">温度</button>
+          <button type="button" data-metric="humidity" aria-pressed="false" data-i="humidity">湿度</button>
+          <button type="button" data-metric="light" aria-pressed="false" data-i="light">光照</button>
+        </div>
+      </div>
+      <p class="intro" id="chart-note"></p>
+      <div class="chart-scroll"><div id="chart" class="chart"></div></div>
+      <p class="chart-scroll-hint" data-i="chartScroll" hidden></p>
+      <p id="chart-readout" class="chart-readout" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<footer><div class="frame footer"><a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a><span data-i="footer">天气与情绪 · Personal Project</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i="credit">天气数据由 Open-Meteo 提供</a></div></footer>
+<dialog id="manual">
+  <form id="manual-form">
+    <div class="dialog-title"><h2 data-i="manualOpen">手动输入数据</h2><button type="button" id="manual-close" aria-label="关闭 / Close">×</button></div>
+    <p data-i="manualHint">输入一组天气数据，试试看建议会怎么变。</p>
+    <label><span data-i="manualCity">地点（选填）</span><input name="place" maxlength="80" data-placeholder="manualPlace" placeholder="例如：我的城市"></label>
+    <div class="manual-grid">
+      <label><span data-i="tempUnit">温度（°C）</span><input name="temperature" required type="number" min="-100" max="70" step="any"></label>
+      <label><span data-i="humidityUnit">湿度（%）</span><input name="humidity" required type="number" min="0" max="100" step="any"></label>
+      <label><span data-i="lightUnit">光照（W/m²）</span><input name="light" required type="number" min="0" max="1600" step="any"></label>
+    </div>
+    <label><span data-i="windInput">风速（m/s，选填，用于估算体感）</span><input name="wind" type="number" min="0" step="any"></label>
+    <label><span data-i="dayTime">时段</span><select name="daytime"><option value="day" data-i="day">白天</option><option value="night" data-i="night">夜间</option></select></label>
+    <button class="primary" type="submit" data-i="apply">查看结果</button>
+  </form>
+</dialog>
+</body>
+</html>

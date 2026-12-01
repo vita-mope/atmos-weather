@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ATMOS · 用温度、湿度和光照探索天气与日常感受。">
+<meta name="theme-color" content="#101a20">
+<title>科学依据与局限 · ATMOS</title>
+<script src="theme.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="app.js?v=16" defer></script>
+</head>
+<body data-page-title="contextTitle">
+<a class="skip" href="#science-methods" data-i="skipMain">跳到正文</a>
+<header class="sitehead">
+  <div class="frame topbar">
+    <a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a>
+    <nav aria-label="网站导航" data-aria="navigation">
+      <a href="./" data-i="navHome">科普首页</a>
+      <a href="./explore.html" data-i="navWeather">互动查询</a>
+      <a href="./bands.html" data-i="navBands">指标分档</a>
+      <a href="./science.html" data-i="navScience" aria-current="page">科学依据</a>
+    </nav>
+    <div class="header-controls">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到浅色模式"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">浅色</span></button>
+      <div class="lang" aria-label="语言 / Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+<main class="frame content reading-page">
+    <section id="science-methods" aria-labelledby="science-title">
+      <h1 class="explore-title" id="science-title" data-i="contextTitle">科学依据与局限</h1>
+      <div class="method-guides">
+        <article class="method-guide temperature" data-scroll-reveal>
+          <h3 data-i="shadeTemperature">体感温度（阴凉处）</h3>
+          <h4 data-i="methodLabel">方法</h4><p data-i="shadeMethod"></p>
+          <div class="formula">
+            <p>AT = T + 0.33 × e − 0.70 × v − 4.00</p>
+            <p>e = (RH ÷ 100) × 6.105 × exp(17.27 × T ÷ (237.7 + T))</p>
+          </div>
+          <p class="formula-variables" data-i="shadeVariables"></p>
+          <h4 data-i="limitationLabel">局限</h4><p data-i="shadeLimits"></p>
+          <p class="lesson-source"><a href="https://www.bom.gov.au/info/thermal_stress/#atapproximation" data-i="shadeReference">澳大利亚气象局的公式</a></p>
+        </article>
+        <article class="method-guide light" data-scroll-reveal>
+          <h3 data-i="sunshineHours">今日预计日照</h3>
+          <h4 data-i="methodLabel">方法</h4><p data-i="sunshineMethod"></p>
+          <h4 data-i="limitationLabel">局限</h4><p data-i="sunshineLimits"></p>
+          <p class="lesson-source"><a href="https://open-meteo.com/en/docs" data-i="sunshineReference">Open-Meteo 日照时长定义</a></p>
+        </article>
+      </div>
+    </section>
+    <section id="method" class="method" aria-labelledby="method-title" data-scroll-reveal>
+      <h2 id="method-title" data-i="methodTitle">研究与方法</h2>
+      <p class="intro" data-i="limits">天气会改变周围的环境，每个人的感受也会不同。这里的结果描述环境条件，供安排日常活动时参考。个人情绪和多巴胺水平无法通过这些天气数据测得。</p>
+      <details><summary data-i="compareTitle">怎样核对两份天气数据？</summary><div class="detail-body">
+        <p data-i="compareDetails"></p>
+      </div></details>
+      <details><summary data-i="sourcesTitle">数据来源与参考文献</summary><div class="detail-body">
+        <p data-i="apiExplain"></p>
+        <ul class="references">
+          <li><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">Open-Meteo · Weather Forecast API</a><p data-i="sourceWeather"></p></li>
+          <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo · Geocoding API</a><p data-i="sourceGeo"></p></li>
+          <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a><p data-i="sourcePhoton"></p></li>
+          <li><a href="https://www.weather.gov/safety/heat-index" target="_blank" rel="noopener noreferrer">NOAA / National Weather Service · Heat Index</a><p data-i="sourceHeat"></p></li>
+          <li><a href="https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home" target="_blank" rel="noopener noreferrer">U.S. EPA · A Brief Guide to Mold, Moisture and Your Home</a><p data-i="sourceHumidityControl"></p></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/39334511/" target="_blank" rel="noopener noreferrer">Meidenbauer et al. (2024) · Hot weather, thermal comfort, and emotional states</a><p data-i="sourceHotMood"></p></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/32886843/" target="_blank" rel="noopener noreferrer">Zuo et al. (2021) · Humidity and thermal comfort at elevated temperatures</a><p data-i="sourceHumidHeat"></p></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/6704634/" target="_blank" rel="noopener noreferrer">Howarth &amp; Hoffman (1984) · A multidimensional approach to the relationship between mood and weather</a><p data-i="sourceHumidity"></p></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/18837616/" target="_blank" rel="noopener noreferrer">Denissen et al. (2008) · The effects of weather on daily mood</a><p data-i="sourceMood"></p></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/20161220/" target="_blank" rel="noopener noreferrer">Duffy &amp; Czeisler (2009) · Effect of light on human circadian physiology</a><p data-i="sourceLight"></p></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/25634984/" target="_blank" rel="noopener noreferrer">Lin et al. (2015) · Eye movement and pupil size constriction under discomfort glare</a><p data-i="sourceGlare"></p></li>
+        </ul>
+      </div></details>
+    </section>
+</main>
+<footer><div class="frame footer"><a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a><span data-i="footer">天气与情绪 · Personal Project</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i="credit">天气数据由 Open-Meteo 提供</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ATMOS · 用温度、湿度和光照探索天气与日常感受。">
+<meta name="theme-color" content="#101a20">
+<title>指标分档 · ATMOS</title>
+<script src="theme.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="app.js?v=16" defer></script>
+</head>
+<body data-page-title="navBands">
+<a class="skip" href="#metric-bands" data-i="skipMain">跳到正文</a>
+<header class="sitehead">
+  <div class="frame topbar">
+    <a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a>
+    <nav aria-label="网站导航" data-aria="navigation">
+      <a href="./" data-i="navHome">科普首页</a>
+      <a href="./explore.html" data-i="navWeather">互动查询</a>
+      <a href="./bands.html" data-i="navBands" aria-current="page">指标分档</a>
+      <a href="./science.html" data-i="navScience">科学依据</a>
+    </nav>
+    <div class="header-controls">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到浅色模式"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">浅色</span></button>
+      <div class="lang" aria-label="语言 / Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+<main class="frame content reading-page" id="metric-bands">
+  <h1 class="explore-title" data-i="rulesTitle">三个指标的分档与建议</h1>
+  <p class="intro education-intro" data-i="rulesLimit"></p>
+  <div id="band-tables">
+    <div data-band-table="temperature" data-scroll-reveal></div>
+    <div data-band-table="humidity" data-scroll-reveal></div>
+    <div data-band-table="lightBands" data-scroll-reveal></div>
+  </div>
+  <section class="band-combinations" aria-labelledby="combination-title" data-scroll-reveal>
+    <h2 id="combination-title" data-i="combinationTitle">三个指标一起判断</h2>
+    <p data-i="rulesMuggy"></p>
+    <p data-i="rulesCombined"></p>
+  </section>
+  <p class="insight-method"><a href="./explore.html" data-i="tryLocalWeather">用你所在的城市试一试</a></p>
+</main>
+<footer><div class="frame footer"><a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a><span data-i="footer">天气与情绪 · Personal Project</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i="credit">天气数据由 Open-Meteo 提供</a></div></footer>
+</body>
+</html>

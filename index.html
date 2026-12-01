@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ATMOS · 用温度、湿度和光照探索天气与日常感受。">
+<meta name="theme-color" content="#101a20">
+<title>ATMOS · 天气与情绪</title>
+<script src="theme.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="app.js?v=16" defer></script>
+</head>
+<body>
+<a class="skip" href="#weather-and-mood" data-i="skipHome">跳到科普内容</a>
+<header class="sitehead">
+  <div class="frame topbar">
+    <a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a>
+    <nav aria-label="网站导航" data-aria="navigation">
+      <a href="./" data-i="navHome" aria-current="page">科普首页</a>
+      <a href="./explore.html" data-i="navWeather">互动查询</a>
+      <a href="./bands.html" data-i="navBands">指标分档</a>
+      <a href="./science.html" data-i="navScience">科学依据</a>
+    </nav>
+    <div class="header-controls">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换到浅色模式"><span id="theme-icon" aria-hidden="true">☼</span><span id="theme-label">浅色</span></button>
+      <div class="lang" aria-label="语言 / Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home-hero">
+    <div class="frame hero-inner">
+      <div class="project-label"><span></span> <span data-i="project">地理 × 心理 · 个人项目</span></div>
+      <h1><span data-i="titleFirst">外面的天气，</span><br><em data-i="titleSecond">里面的感受。</em></h1>
+      <p data-i="subtitle">输入一座城市，看看温度、湿度和光照如何影响一天的环境感受。</p>
+      <a href="./explore.html" class="hero-button" data-i="heroButton">开始互动查询</a>
+      <p class="hero-weather" id="home-weather" role="status" hidden><strong id="home-weather-summary"></strong><small id="home-weather-time"></small></p>
+    </div>
+  </section>
+  <div class="frame content" id="weather-and-mood">
+    <section aria-labelledby="weather-mood-title">
+      <div data-scroll-reveal>
+        <h2 id="weather-mood-title" data-i="educationTitle">天气和情绪有什么关系？</h2>
+        <p class="intro education-intro" data-i="educationIntro">天气会改变身体感受到的冷暖、闷热和明暗。这些体验有时和心情、精力或注意力一起变化。</p>
+        <nav class="lesson-nav" aria-label="科普章节" data-aria="lessonNavigation">
+          <a href="#learn-temperature" data-i="temperature">温度</a>
+          <a href="#learn-humidity" data-i="humidity">相对湿度</a>
+          <a href="#learn-light" data-i="light">光照强度</a>
+          <a href="#read-together" data-i="caseTitle">三个指标一起看</a>
+        </nav>
+      </div>
+      <div class="lessons">
+        <article class="lesson temperature" id="learn-temperature" data-scroll-reveal>
+          <header><h3 data-i="temperature">温度</h3><span>°C</span></header>
+          <p class="lesson-lead" data-i="learnTemperature"></p>
+          <div class="lesson-grid">
+            <section><h4 data-i="bodyHeading">身体会有什么反应？</h4><p data-i="temperatureBody"></p></section>
+            <section><h4 data-i="evidenceHeading">研究发现了什么？</h4><p data-i="temperatureEvidence"></p>
+              <p class="lesson-source"><a href="https://link.springer.com/article/10.1186/s40359-024-02005-z" data-i="temperatureSource">Meidenbauer 等（2024）全文</a></p>
+            </section>
+          </div>
+          <p class="lesson-example"><strong data-i="exampleHeading">生活里的例子</strong><span data-i="temperatureExample"></span></p>
+        </article>
+        <article class="lesson humidity" id="learn-humidity" data-scroll-reveal>
+          <header><h3 data-i="humidity">相对湿度</h3><span>% RH</span></header>
+          <p class="lesson-lead" data-i="learnHumidity"></p>
+          <div class="lesson-grid">
+            <section><h4 data-i="bodyHeading">身体会有什么反应？</h4><p data-i="humidityBody"></p></section>
+            <section><h4 data-i="evidenceHeading">研究发现了什么？</h4><p data-i="humidityEvidence"></p>
+              <p class="lesson-source"><a href="https://pubmed.ncbi.nlm.nih.gov/32886843/" data-i="humiditySource">Zuo 等（2021）摘要</a></p>
+            </section>
+          </div>
+          <p class="lesson-example"><strong data-i="exampleHeading">生活里的例子</strong><span data-i="humidityExample"></span></p>
+        </article>
+        <article class="lesson light" id="learn-light" data-scroll-reveal>
+          <header><h3 data-i="light">光照强度</h3><span>W/m²</span></header>
+          <p class="lesson-lead" data-i="learnLight"></p>
+          <div class="lesson-grid">
+            <section><h4 data-i="bodyHeading">身体会有什么反应？</h4><p data-i="lightBody"></p></section>
+            <section><h4 data-i="evidenceHeading">研究发现了什么？</h4><p data-i="lightEvidence"></p>
+              <p class="lesson-source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2717723/" data-i="lightSource">Duffy 与 Czeisler（2009）全文</a> ·
+                <a href="https://eprints.whiterose.ac.uk/id/eprint/84475/" data-i="glareSource">Lin 等（2015）大学资料库</a></p>
+            </section>
+          </div>
+          <p class="lesson-example"><strong data-i="exampleHeading">生活里的例子</strong><span data-i="lightExample"></span></p>
+        </article>
+      </div>
+    </section>
+    <section id="read-together" class="lesson-case" aria-labelledby="case-title" data-scroll-reveal>
+      <h2 id="case-title" data-i="caseTitle">三个指标一起看</h2>
+      <p class="intro education-intro" data-i="caseIntro"></p>
+      <dl class="case-factors">
+        <div class="temperature"><dt><span data-i="temperature">温度</span><strong>32 °C</strong></dt><dd data-i="caseTemperature"></dd></div>
+        <div class="humidity"><dt><span data-i="humidity">相对湿度</span><strong>80%</strong></dt><dd data-i="caseHumidity"></dd></div>
+        <div class="light"><dt><span data-i="light">光照强度</span><strong>650 W/m²</strong></dt><dd data-i="caseLight"></dd></div>
+      </dl>
+      <p class="case-takeaway" data-i="caseTakeaway"></p>
+      <p class="lesson-source"><span data-i="caseResearch"></span> <a href="https://www.larspenke.eu/pdfs/Denissen_Butalid_Penke_van_Aken_2008_-_Weather_and_mood.pdf" data-i="caseResearchSource">Denissen 等（2008）全文</a></p>
+      <p class="insight-method"><a href="./explore.html" data-i="tryLocalWeather">用你所在的城市试一试</a> · <a href="./bands.html" data-i="rulesTitle">三个指标的分档与可能感受</a></p>
+    </section>
+  </div>
+</main>
+<footer><div class="frame footer"><a class="brand" href="./" aria-label="ATMOS"><span class="brandmark" aria-hidden="true">☼</span> ATMOS<span>.</span></a><span data-i="footer">天气与情绪 · Personal Project</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" data-i="credit">天气数据由 Open-Meteo 提供</a></div></footer>
+</body>
+</html>
