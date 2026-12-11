@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#101a20">
 <title>ATMOS · 天气与情绪</title>
 <script src="theme.js?v=9"></script>
-<link rel="stylesheet" href="style.css?v=18">
-<script src="app.js?v=18" defer></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="app.js?v=19" defer></script>
 </head>
 <body>
 <a class="skip" href="#weather-and-mood" data-i="skipHome">跳到科普内容</a>
@@ -30,11 +30,29 @@
 <main>
   <section class="hero" id="home-hero">
     <div class="frame hero-inner">
-      <div class="project-label"><span></span> <span data-i="project">地理 × 心理 · 个人项目</span></div>
-      <h1><span data-i="titleFirst">外面的天气，</span><br><em data-i="titleSecond">里面的感受。</em></h1>
-      <p data-i="subtitle">输入一座城市，看看温度、湿度和光照如何影响一天的环境感受。</p>
-      <a href="./explore.html" class="hero-button" data-i="heroButton">开始互动查询</a>
-      <p class="hero-weather" id="home-weather" role="status" hidden><strong id="home-weather-summary"></strong><small id="home-weather-time"></small></p>
+      <div class="hero-intro">
+        <div class="project-label"><span></span> <span data-i="project">地理 × 心理 · 个人项目</span></div>
+        <h1><span data-i="titleFirst">外面的天气，</span><br><em data-i="titleSecond">里面的感受。</em></h1>
+        <p data-i="subtitle">输入一座城市，看看温度、湿度和光照如何影响一天的环境感受。</p>
+        <a href="./explore.html" class="hero-button" data-i="heroButton">开始互动查询</a>
+        <p class="hero-weather" id="home-weather" role="status" hidden><strong id="home-weather-summary"></strong><small id="home-weather-time"></small></p>
+      </div>
+      <section class="hero-scenarios" aria-labelledby="scenarios-title">
+        <h2 id="scenarios-title" data-i="scenariosTitle">你遇过这种时候吗？</h2>
+        <details name="home-scene">
+          <summary data-i="sceneHeat">体育课后，听别人说笑有点烦</summary>
+          <p data-i="temperatureExample"></p>
+        </details>
+        <details name="home-scene">
+          <summary data-i="sceneHumidity">洗完澡，房间闷得坐不住</summary>
+          <p data-i="humidityExample"></p>
+        </details>
+        <details name="home-scene">
+          <summary data-i="sceneLight">窗边写作业，屏幕反光让人烦</summary>
+          <p data-i="lightExample"></p>
+        </details>
+        <a href="./explore.html#city-query" data-i="sceneSearch">查我这里的天气</a>
+      </section>
     </div>
   </section>
   <div class="frame content" id="weather-and-mood">

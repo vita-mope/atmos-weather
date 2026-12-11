@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#101a20">
 <title>互动查询 · ATMOS</title>
 <script src="theme.js?v=9"></script>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <script src="country-cities.js?v=1" defer></script>
-<script src="app.js?v=18" defer></script>
+<script src="app.js?v=19" defer></script>
 </head>
 <body>
 <a class="skip" href="#observatory" data-i="skip">跳到天气查询</a>
@@ -52,6 +52,12 @@
           <div><h3 id="location" tabindex="-1">广州</h3><p id="location-kind"></p><p id="weather-time"></p><p id="weather-coordinates"></p></div>
           <div class="source-tag" id="weather-source"></div>
         </div>
+        <aside class="first-advice" id="first-advice" aria-labelledby="first-advice-title" hidden>
+          <h4 id="first-advice-title" data-i="firstAdviceTitle">现在可以先试这个</h4>
+          <p class="first-advice-condition" id="first-advice-condition"></p>
+          <p id="first-advice-action"></p>
+          <a href="#suggest-title" data-i="adviceJump">查看每日建议</a>
+        </aside>
         <section id="other-places" class="other-places" aria-labelledby="other-places-label" hidden>
           <h4 id="other-places-label"></h4>
           <ul id="alternate-matches" class="matches"></ul>
@@ -84,7 +90,6 @@
           <p id="model-check-note" role="status"></p>
         </details>
       </div>
-      <p class="insight-method"><a href="#suggest-title" data-i="adviceJump">查看每日建议</a></p>
     </section>
     <section class="insights" aria-labelledby="suggest-title">
       <div data-scroll-reveal>
@@ -115,6 +120,11 @@
           <button type="button" data-metric="light" aria-pressed="false" data-i="light">光照</button>
         </div>
       </div>
+      <aside class="activity-window" aria-labelledby="activity-title">
+        <h3 id="activity-title" data-i="activityTitle">今天什么时候出门会凉一点？</h3>
+        <p id="activity-result" aria-live="polite"></p>
+        <p class="activity-note" id="activity-note"></p>
+      </aside>
       <p class="intro" id="chart-note"></p>
       <div class="chart-scroll"><div id="chart" class="chart"></div></div>
       <p class="chart-scroll-hint" data-i="chartScroll" hidden></p>

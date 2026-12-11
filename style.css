@@ -110,7 +110,7 @@ nav a:hover,.footer a:hover {color:var(--accent)}
     linear-gradient(var(--weather-night),var(--weather-night));
 }
 .hero::after {z-index:-2;background:url("dawn.jpg") center 54%/cover no-repeat;opacity:var(--weather-photo)}
-.hero-inner {min-height:480px;padding-block:74px 82px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero-inner {min-height:480px;padding-block:74px 82px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,54px)}
 .project-label,.kicker {font-size:.8125rem;letter-spacing:.13em;font-weight:750;color:var(--accent);margin:0 0 9px}
 .project-label {display:flex;align-items:center;gap:9px;margin-bottom:22px;color:var(--hero-accent,var(--accent))}
 .project-label > span:first-child {width:7px;height:7px;border-radius:50%;background:var(--hero-accent,var(--accent));box-shadow:0 0 14px #ffc18f99}
@@ -127,6 +127,13 @@ html[lang=en] h1 em {font-style:italic}
 .hero-button:hover,.primary:hover {background:var(--button-hover)}
 .hero .hero-weather {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;width:fit-content;max-width:100%;margin-top:16px;padding:6px 11px;border:1px solid #ffffff4a;border-radius:9px;background:#0a1b28bf}
 .hero-weather small {font-size:.8125rem;color:#d3e1e7}
+.hero-scenarios {padding:clamp(14px,2.5vw,24px);border:1px solid #ffffff4a;border-radius:14px;background:#0a1b28ed;color:#f5f0e6}
+.hero-scenarios h2 {font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:10px}
+.hero-scenarios details {border-top:1px solid #ffffff36}
+.hero-scenarios summary {padding:9px 0;min-height:44px;align-content:center}
+.hero-scenarios summary:hover,.hero-scenarios details[open] summary,.hero-scenarios a {color:var(--hero-accent)}
+.hero .hero-scenarios p {margin:0 0 10px;font-size:.925rem;color:#d3e1e7}
+.hero-scenarios a,.first-advice a {display:inline-block;padding-block:5px;font-weight:700;font-size:.925rem}
 .content {padding-block:42px 76px}
 .explore-title {font-size:clamp(2.15rem,5.5vw,4.6rem);line-height:1.12}
 section {scroll-margin-top:24px}
@@ -169,6 +176,14 @@ input::placeholder {color:var(--placeholder)}
 .estimate-note {margin:0 0 12px;padding:8px 12px;border:1px solid var(--border);border-inline-start:3px solid var(--cyan);border-radius:8px;background:var(--panel);color:var(--muted);font-size:.875rem}
 .estimate-note strong {margin-inline-end:.5em;color:var(--cyan)}
 .metric-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.first-advice,.activity-window {padding:13px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.first-advice {margin-bottom:12px;border-inline-start:3px solid var(--accent)}
+.first-advice h4,.activity-window h3 {font-size:1rem;font-weight:750;color:var(--accent)}
+.first-advice-condition,.activity-note {color:var(--muted);font-size:.875rem}
+.first-advice-condition {margin:3px 0 5px}
+.first-advice a {margin-top:3px;color:var(--cyan)}
+.activity-window {margin-top:13px}
+#activity-result {margin:4px 0;font-variant-numeric:tabular-nums}
 .metric,.suggestion {min-width:0;padding:19px;border-radius:13px;border:1px solid var(--border);background:var(--panel)}
 .temperature {--tone:var(--accent)}
 .humidity {--tone:var(--cyan)}
@@ -313,7 +328,7 @@ dialog p {color:var(--muted)}
  .brand {letter-spacing:.09em}
  .brandmark {font-size:1.25rem}
  .lang button,.chart-controls button {padding-inline:8px}
- .hero-inner {min-height:405px;padding-block:60px}
+ .hero-inner {min-height:405px;padding-block:42px 30px;grid-template-columns:1fr}
  .hero::before {background:linear-gradient(0deg,var(--bg),transparent 13%),linear-gradient(90deg,#081722ef,#08172273),linear-gradient(var(--weather-night),var(--weather-night))}
  .content {padding-top:26px}
  .metric-grid {grid-template-columns:1fr;gap:8px}

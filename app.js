@@ -9,6 +9,8 @@ const copy = {
     project:"地理 × 心理 · 个人项目", titleFirst:"外面的天气，", titleSecond:"里面的感受。",
     subtitle:"选一个地点，从温度、湿度和光照出发，探索天气与日常感受的联系。",
     heroButton:"开始互动查询", exploreTitle:"天气与情绪查询",
+    scenariosTitle:"你遇过这种时候吗？", sceneHeat:"体育课后，听别人说笑有点烦",
+    sceneHumidity:"洗完澡，房间闷得坐不住", sceneLight:"窗边写作业，屏幕反光让人烦", sceneSearch:"查我这里的天气",
     educationTitle:"天气和情绪有什么关系？",
     educationIntro:"体育课后容易烦躁，下午在暗处写作业提不起劲，这些感受有时和当下的体感有关。冷热会影响舒适度，湿热会让皮肤发黏，明暗会影响清醒程度。先留意身体哪里不舒服，再看看它有没有影响你的心情。",
     lessonNavigation:"科普章节",
@@ -40,6 +42,13 @@ const copy = {
     manualOpen:"手动输入数据", cityLabel:"城市、国家或经纬度", placeholder:"输入城市、国家或经纬度",
     search:"查天气", searchHint:"例如：海口、海南海口、巴黎 法国、日本，或 39.90, 116.40（纬度在前）",
     quick:"快速查看", suggestTitle:"每日建议", adviceJump:"查看每日建议",
+    firstAdviceTitle:"现在可以先试这个",
+    activityTitle:"今天什么时候出门会凉一点？",
+    activityRange:"当地时间 {hours} · 预计 {temperature}",
+    activityNote:"在今天 07:00–22:00 剩余时段里，按气温选出平均较凉的两小时。出门前也看看降雨和风。",
+    activityStillHot:"这段时间仍可能偏热，打球可以考虑室内场地。",
+    activityLate:"今天 22:00 前已没有完整的两小时时段。",
+    activityUnavailable:"需要当地今天接下来的逐时气温才能比较。可以查一座城市或输入坐标。",
     bandActionsLabel:"查看这档的做法",
     suggestIntro:"先看看哪种身体感受和你现在的心情对得上。试一条做法，再留意不舒服和情绪有没有一起变化。室外读数可以当线索，除湿和补光要看房间里的实际情况。",
     moodCheck:"做完后留意",
@@ -220,6 +229,9 @@ const copy = {
     project:"GEOGRAPHY × PSYCHOLOGY · PERSONAL PROJECT", titleFirst:"Weather outside.", titleSecond:"Feelings inside.",
     subtitle:"Pick a place and explore how temperature, humidity, and light shape the conditions around you.",
     heroButton:"Explore today’s weather", exploreTitle:"Explore weather and mood",
+    scenariosTitle:"Does this sound familiar?", sceneHeat:"After PE, ordinary chatter gets on your nerves",
+    sceneHumidity:"After a shower, the room feels too muggy to sit in",
+    sceneLight:"Window glare makes homework frustrating", sceneSearch:"Check the weather where you are",
     educationTitle:"How might weather affect how you feel?",
     educationIntro:"Ever feel irritable after PE or too sleepy to study in a dim room? How your body feels can be one reason. Temperature affects comfort, muggy air can feel sticky, and light can change how alert you feel. Start by noticing what feels uncomfortable, then see whether it’s affecting your mood.",
     lessonNavigation:"Science chapters",
@@ -251,6 +263,13 @@ const copy = {
     manualOpen:"Enter data manually", cityLabel:"City, country, or coordinates", placeholder:"Enter a city, country, or coordinates",
     search:"Find weather", searchHint:"Try Haikou, Paris France, Japan, or 39.90, 116.40 (latitude first).",
     quick:"Quick picks", suggestTitle:"Daily tips", adviceJump:"See daily tips",
+    firstAdviceTitle:"One thing to try now",
+    activityTitle:"When will it be cooler to go out today?",
+    activityRange:"{hours} local time · Estimated {temperature}",
+    activityNote:"This is the coolest remaining two-hour window by average temperature between 07:00 and 22:00 today. Check rain and wind before you go.",
+    activityStillHot:"This window may still be hot. Consider playing indoors.",
+    activityLate:"There are no full two-hour windows left before 22:00 today.",
+    activityUnavailable:"Upcoming hourly temperatures are needed for this comparison. Try a city or enter coordinates.",
     bandActionsLabel:"See what to do in this range",
     suggestIntro:"See which body sensations fit how you feel right now. Try one change and notice whether the discomfort and mood shift together. Outdoor readings offer a clue. Check your room before changing its humidity or lighting.",
     moodCheck:"What to notice afterward",
@@ -653,6 +672,70 @@ function renderChart() {
   if (activeHour === null) byId("chart-readout").textContent = t("chartPick");
 }
 
+function renderFirstAdvice(conditions) {
+  const [temperature,humidity,light] = conditions;
+  const combined = temperature.band === "muggy" && light.band === "bright";
+  const choice = conditions.find(({band})=>band === "muggy" || band === "warm" || band === "cold")
+    ?? [humidity,light,temperature].find(({band})=>["humid","bright","dry","dim","cool","night"].includes(band))
+    ?? conditions.find(({band})=>band !== "unknown");
+  byId("first-advice").hidden = !choice;
+  if (!choice) return;
+
+  const metric = metrics[conditions.indexOf(choice)];
+  const label = combined ? t("combinedTitle") :
+    [t(metric.key),valueText(reading[metric.key],metric)+" "+metric.unit,t(choice.band)].join(" · ");
+  byId("first-advice-condition").textContent = reading.kind === "live" ? label : t(reading.kind)+" · "+label;
+  byId("first-advice-action").textContent = t((combined ? "combined" : choice.idea)+"Actions")[0];
+}
+
+function clockMinutes(time) {
+  const [hour,minute] = time.slice(-5).split(":").map(Number);
+  return hour * 60 + minute;
+}
+
+function renderActivityWindow() {
+  const result = byId("activity-result");
+  const note = byId("activity-note");
+  note.textContent = "";
+  if (reading.kind !== "live" || !reading.forecastHours?.length) {
+    result.textContent = t("activityUnavailable");
+    return;
+  }
+  const now = clockMinutes(reading.time ?? "");
+  if (!Number.isFinite(now)) {
+    result.textContent = t("activityUnavailable");
+    return;
+  }
+  if (now > 20 * 60) {
+    result.textContent = t("activityLate");
+    return;
+  }
+  const hours = reading.forecastHours;
+  let best = null;
+  for (let i=0; i+2<hours.length; i++) {
+    const [start,middle,end] = hours.slice(i,i+3);
+    if (start.minute < Math.max(now,7 * 60) || end.minute > 22 * 60 ||
+        middle.minute-start.minute !== 60 || end.minute-middle.minute !== 60) continue;
+    const temperatures = [start.temperature,middle.temperature,end.temperature];
+    if (!temperatures.every(Number.isFinite)) continue;
+    const average = temperatures.reduce((sum,value)=>sum+value,0) / temperatures.length;
+    if (!best || average < best.average) {
+      best = {start,end,average,min:Math.min(...temperatures),max:Math.max(...temperatures)};
+    }
+  }
+  if (!best) {
+    result.textContent = t("activityUnavailable");
+    return;
+  }
+  const metric = metrics[0];
+  const min = valueText(best.min,metric);
+  const max = valueText(best.max,metric);
+  const range = min === max ? min : min+"–"+max;
+  result.textContent = t("activityRange").replace("{hours}",best.start.time+"–"+best.end.time)
+    .replace("{temperature}",range+" °C");
+  note.textContent = best.max >= thresholds.warm ? t("activityStillHot")+" "+t("activityNote") : t("activityNote");
+}
+
 function renderReading(previous = null) {
   const {city,time,kind} = reading;
   const locationText = kind === "demo" ? t("sampleLocation") :
@@ -675,6 +758,7 @@ function renderReading(previous = null) {
   const ideas = byId("suggestions");
   metricBox.replaceChildren();
   const conditions = assess(reading);
+  renderFirstAdvice(conditions);
   byId("combined-advice").hidden = conditions[0].band !== "muggy" || conditions[2].band !== "bright";
   byId("combined-actions").replaceChildren(...actionItems("combined"));
   conditions.forEach(({band,idea},index)=>{
@@ -718,6 +802,7 @@ function renderReading(previous = null) {
   });
   renderWeatherContext();
   renderModelComparison();
+  renderActivityWindow();
   renderChart();
 }
 
@@ -1147,15 +1232,17 @@ async function loadWeather(city) {
     if (!data.current || !metrics.some(metric=>Number.isFinite(data.current[metric.field]))) {
       throw new Error("No current weather readings");
     }
-    const hours = [];
+    const day = data.current.time?.slice(0,10);
+    const forecastHours = [];
     for (const [index,time] of (data.hourly?.time ?? []).entries()) {
-      if (!/T\d[02468]:00$/.test(time)) continue;
-      const hour = {time:time.split("T")[1]};
+      if (time.slice(0,10) !== day || !/T\d{2}:00$/.test(time)) continue;
+      const hour = {time:time.split("T")[1],minute:clockMinutes(time)};
       for (const metric of metrics) hour[metric.key] = data.hourly[metric.field]?.[index];
-      hours.push(hour);
+      forecastHours.push(hour);
     }
+    const hours = forecastHours.filter(hour=>hour.minute % 120 === 0);
     const previous = reading;
-    reading = {kind:"live",city,time:data.current.time,timezone:data.timezone,isDay:data.current.is_day === 1,hours};
+    reading = {kind:"live",city,time:data.current.time,timezone:data.timezone,isDay:data.current.is_day === 1,hours,forecastHours};
     for (const metric of metrics) reading[metric.key] = data.current[metric.field];
     reading.wind = data.current.wind_speed_10m;
     reading.sunshineSeconds = data.daily?.sunshine_duration?.[dailyIndex(data,reading.time)];
