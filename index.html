@@ -7,8 +7,10 @@
 <meta name="theme-color" content="#101a20">
 <title>ATMOS · 天气与情绪</title>
 <script src="theme.js?v=9"></script>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="hero-shards.bundle.css?v=1">
 <script src="app.js?v=19" defer></script>
+<script src="hero-motion.js?v=1" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#weather-and-mood" data-i="skipHome">跳到科普内容</a>
@@ -29,6 +31,10 @@
 </header>
 <main>
   <section class="hero" id="home-hero">
+    <div class="hero-glass" aria-hidden="true">
+      <div class="hero-glass-canvas" id="hero-glass-canvas"></div>
+      <div class="hero-glass-fallback"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <div class="frame hero-inner">
       <div class="hero-intro">
         <div class="project-label"><span></span> <span data-i="project">地理 × 心理 · 个人项目</span></div>

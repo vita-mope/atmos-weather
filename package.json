@@ -1,0 +1,15 @@
+{
+  "name": "atmos-weather",
+  "private": true,
+  "scripts": {
+    "build:hero": "esbuild src/hero-shards/mount.jsx --bundle --minify --format=esm --jsx=automatic --legal-comments=eof --outfile=hero-shards.bundle.js"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "vgpu": "0.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
