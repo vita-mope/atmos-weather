@@ -89,8 +89,6 @@ nav a:hover,.footer a:hover {color:var(--accent)}
   --weather-photo:.55;
   --weather-night:transparent;
   --hero-accent:#ffd0a1;
-  --glass-color:#9abfc7;
-  --glass-accent:#dfbf9e;
   position:relative;
   isolation:isolate;
   background:linear-gradient(120deg,var(--weather-start),var(--weather-middle) 59%,var(--weather-end));
@@ -104,10 +102,6 @@ nav a:hover,.footer a:hover {color:var(--accent)}
 .hero[data-weather="snow"] {--weather-start:#324754;--weather-middle:#748eaa;--weather-end:#b6d0e2;--weather-photo:.12}
 .hero[data-weather="storm"] {--weather-start:#1f2542;--weather-middle:#414475;--weather-end:#685f82;--weather-photo:.08}
 .hero[data-daylight="night"] {--weather-photo:.15;--weather-night:#030b28a8}
-.hero[data-weather="clear"],.hero[data-weather="partly"] {--glass-color:#d9a36f;--glass-accent:#ffe0a8}
-.hero[data-weather="cloudy"],.hero[data-weather="rain"],.hero[data-weather="fog"] {--glass-color:#719cb6;--glass-accent:#bce0e9}
-.hero[data-weather="snow"] {--glass-color:#a8c7dc;--glass-accent:#e4f2ff}
-.hero[data-weather="storm"],.hero[data-daylight="night"] {--glass-color:#8090b8;--glass-accent:#b7c8ec}
 .hero::before,.hero::after {content:"";position:absolute;inset:0}
 .hero::before {
   z-index:-1;
@@ -116,24 +110,37 @@ nav a:hover,.footer a:hover {color:var(--accent)}
     linear-gradient(var(--weather-night),var(--weather-night));
 }
 .hero::after {z-index:-2;background:url("dawn.jpg") center 54%/cover no-repeat;opacity:var(--weather-photo)}
-.hero-glass {
-  position:absolute;inset:0 0 auto 49%;height:min(360px,85%);pointer-events:none;
-  overflow:hidden;opacity:.76;mask-image:radial-gradient(ellipse at 70% 26%,#000 24%,transparent 83%);
+.hero-weather-effects {
+  position:absolute;inset:0 0 0 22%;overflow:hidden;pointer-events:none;container-type:size;
+  mask-image:linear-gradient(90deg,transparent,#000 56%);
 }
-.hero-glass-canvas,.hero-glass-fallback {position:absolute;inset:0}
-.hero-glass-canvas[data-ready] + .hero-glass-fallback {opacity:.32}
-.hero-glass-fallback i {
-  position:absolute;width:var(--shard-width);aspect-ratio:2/1;opacity:.65;
-  background:linear-gradient(143deg,var(--glass-accent),transparent 44%,var(--glass-color) 84%);
-  clip-path:polygon(3% 64%,61% 5%,96% 32%,80% 72%,24% 94%);
-  transform:rotate(var(--shard-tilt));transform-origin:center;
+.hero-weather-effects::before,.hero-weather-effects::after {position:absolute;content:"";inset:0;opacity:0}
+.hero[data-weather="clear"][data-daylight="day"] .hero-weather-effects::before,
+.hero[data-weather="partly"][data-daylight="day"] .hero-weather-effects::before {
+  background:radial-gradient(ellipse at 88% 3%,#ffe1a8d9, #edb47e56 31%, transparent 62%);opacity:.68;
 }
-.hero-glass-fallback i:nth-child(1) {top:17%;left:45%;--shard-width:34px;--shard-tilt:-15deg}
-.hero-glass-fallback i:nth-child(2) {top:26%;left:62%;--shard-width:57px;--shard-tilt:12deg;animation-delay:-4s}
-.hero-glass-fallback i:nth-child(3) {top:9%;left:75%;--shard-width:31px;--shard-tilt:-34deg;animation-delay:-8s}
-.hero-glass-fallback i:nth-child(4) {top:43%;left:85%;--shard-width:45px;--shard-tilt:-18deg;animation-delay:-3s}
-.hero-glass-fallback i:nth-child(5) {top:55%;left:91%;--shard-width:31px;--shard-tilt:21deg;animation-delay:-7s}
-.hero-glass-fallback i:nth-child(6) {top:31%;left:92%;--shard-width:24px;--shard-tilt:41deg;animation-delay:-5s}
+.hero[data-weather="clear"][data-daylight="night"] .hero-weather-effects::before {
+  background:radial-gradient(ellipse at 83% 8%,#c2d8ff78,transparent 53%);opacity:.5;
+}
+.hero:is([data-weather="partly"],[data-weather="cloudy"],[data-weather="fog"],[data-weather="storm"]) .hero-weather-effects::after {
+  background:
+    radial-gradient(ellipse 35% 17% at 78% 19%,#b6c9d877,transparent),
+    radial-gradient(ellipse 48% 14% at 86% 34%,#9eb5c566,transparent),
+    radial-gradient(ellipse 53% 18% at 74% 57%,#b6c8d64d,transparent);
+  opacity:.57;
+}
+.hero:is([data-weather="fog"],[data-weather="storm"]) .hero-weather-effects::after {opacity:.85}
+.weather-particle {display:none;position:absolute;left:var(--particle-x);top:var(--particle-y)}
+.hero:is([data-weather="rain"],[data-weather="storm"]) .weather-particle {
+  display:block;width:1.5px;height:var(--particle-size);border-radius:100%;
+  background:linear-gradient(transparent,#d2efffbd);
+  rotate:12deg;opacity:.66;
+}
+.hero[data-weather="storm"] .weather-particle {opacity:.8}
+.hero[data-weather="snow"] .weather-particle {
+  display:block;width:calc(var(--particle-size) / 6);aspect-ratio:1;border-radius:50%;
+  background:#edf7ff;opacity:.55;
+}
 .hero-inner {position:relative;z-index:1;min-height:480px;padding-block:74px 82px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,54px)}
 .project-label,.kicker {font-size:.8125rem;letter-spacing:.13em;font-weight:750;color:var(--accent);margin:0 0 9px}
 .project-label {display:flex;align-items:center;gap:9px;margin-bottom:22px;color:var(--hero-accent,var(--accent))}
@@ -353,8 +360,8 @@ dialog p {color:var(--muted)}
  .brandmark {font-size:1.25rem}
  .lang button,.chart-controls button {padding-inline:8px}
  .hero-inner {min-height:405px;padding-block:42px 30px;grid-template-columns:1fr}
- .hero-glass {left:47%;height:114px;opacity:.48}
- .hero-glass-fallback i:nth-child(n+4) {display:none}
+ .hero-weather-effects {left:23%;opacity:.75}
+ .hero .weather-particle:nth-child(n+25) {display:none}
  .hero::before {background:linear-gradient(0deg,var(--bg),transparent 13%),linear-gradient(90deg,#081722ef,#08172273),linear-gradient(var(--weather-night),var(--weather-night))}
  .content {padding-top:26px}
  .metric-grid {grid-template-columns:1fr;gap:8px}
@@ -393,7 +400,13 @@ dialog p {color:var(--muted)}
  to {opacity:1;transform:translateY(0)}
 }
 @media(prefers-reduced-motion:no-preference) {
- .hero-glass-fallback i {animation-name:glass-drift;animation-duration:14s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+ .hero-weather-effects::before {animation:sunlight-drift 16s ease-in-out infinite alternate}
+ .hero-weather-effects::after {animation:cloud-drift 24s ease-in-out infinite alternate}
+ .hero :is(.weather-particle) {top:-40px}
+ .hero:is([data-weather="rain"],[data-weather="storm"]) .weather-particle {animation:weather-fall var(--particle-duration) var(--particle-delay) linear infinite}
+ .hero[data-weather="snow"] .weather-particle {animation:snow-fall calc(var(--particle-duration) * 3.5) calc(var(--particle-delay) * 3) linear infinite}
+ .hero-weather-effects[data-offscreen]::before,.hero-weather-effects[data-offscreen]::after,
+ .hero-weather-effects[data-offscreen] .weather-particle {animation-play-state:paused}
  :root {--ease-out:cubic-bezier(.2,.75,.25,1);--control-motion:160ms}
  .hero-inner {animation:settle-in 360ms var(--ease-out) backwards}
  .hero {transition:--weather-start 500ms ease,--weather-middle 500ms ease,--weather-end 500ms ease,--weather-night 500ms ease}
@@ -415,9 +428,12 @@ dialog p {color:var(--muted)}
  dialog[open] {animation:settle-in 200ms var(--ease-out) backwards}
  details[open] > :not(summary) {animation:open-in 170ms ease-out backwards}
 }
-@keyframes glass-drift {
-  0%,100% {transform:translate(0,0) rotate(var(--shard-tilt))}
-  50% {transform:translate(-15px,9px) rotate(calc(var(--shard-tilt) + 10deg))}
+@keyframes sunlight-drift {to {transform:translate(-3%,2%) scale(1.1)}}
+@keyframes cloud-drift {to {transform:translateX(-12%) scale(1.16)}}
+@keyframes weather-fall {to {transform:translate(-15cqh,calc(100cqh + 80px))}}
+@keyframes snow-fall {
+  50% {transform:translate(-24px,50cqh)}
+  to {transform:translate(-10px,calc(100cqh + 60px))}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
  .scroll-reveal-pending {opacity:0}
@@ -431,6 +447,5 @@ dialog p {color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce) {
  html {scroll-behavior:auto}
- .hero-glass-canvas {display:none}
- .hero-glass-canvas[data-ready] + .hero-glass-fallback {opacity:1}
+ .target-cursor {display:none}
 }

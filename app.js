@@ -1311,6 +1311,27 @@ let homeWeather = null;
 let homeWeatherPending = false;
 let homeWeatherChecked = 0;
 
+function setupHomeWeatherEffects() {
+  const effects = byId("hero-weather-effects");
+  const particles = document.createDocumentFragment();
+  for (let index = 0; index < 36; index++) {
+    const particle = element("i","weather-particle");
+    particle.style.setProperty("--particle-x",((index * 37 + 7) % 103)+"%");
+    particle.style.setProperty("--particle-y",((index * 29 + 13) % 101)+"%");
+    particle.style.setProperty("--particle-size",(13 + index * 11 % 20)+"px");
+    particle.style.setProperty("--particle-duration",(1.25 + index * 7 % 12 / 10)+"s");
+    particle.style.setProperty("--particle-delay",-((index * 27 % 35) / 10)+"s");
+    particles.append(particle);
+  }
+  effects.append(particles);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry])=>{
+      effects.toggleAttribute("data-offscreen",!entry.isIntersecting);
+    });
+    observer.observe(homeHero);
+  }
+}
+
 function renderThemeControl() {
   const isLight = document.documentElement.dataset.theme === "light";
   byId("theme-label").textContent = t(isLight ? "themeDark" : "themeLight");
@@ -1428,6 +1449,7 @@ for (const button of document.querySelectorAll("[data-lang]")) button.addEventLi
 renderLanguage();
 setupScrollReveals();
 if (homeHero) {
+  setupHomeWeatherEffects();
   refreshHomeWeather();
   window.setInterval(refreshHomeWeather,homeRefreshInterval);
   document.addEventListener("visibilitychange",()=>{
